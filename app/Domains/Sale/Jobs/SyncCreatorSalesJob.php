@@ -55,6 +55,7 @@ final class SyncCreatorSalesJob implements ShouldBeUnique, ShouldQueue
 
             if (! $exception->retryable) {
                 $this->fail($exception);
+
                 return;
             }
 

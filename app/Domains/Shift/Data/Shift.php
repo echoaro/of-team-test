@@ -52,7 +52,7 @@ final readonly class Shift
 
     public function hours(): string
     {
-        return self::formatTime($this->startMinute). ' – ' .self::formatTime($this->endMinute);
+        return self::formatTime($this->startMinute).' – '.self::formatTime($this->endMinute);
     }
 
     private static function parseTime(string $time): int
@@ -66,6 +66,7 @@ final readonly class Shift
     {
         $time = CarbonImmutable::createFromTime(intdiv($minuteOfDay, 60), $minuteOfDay % 60);
         $format = $time->minute === 0 ? 'ga' : 'g:ia';
+
         return $time->format($format);
     }
 }

@@ -14,7 +14,7 @@ final class StoreTransactions
         'gross_cents',
         'sold_at',
         'shift',
-        'shift_date'
+        'shift_date',
     ];
 
     public function __construct(
