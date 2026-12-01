@@ -1,0 +1,41 @@
+import inertia from '@inertiajs/vite';
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import laravel from 'laravel-vite-plugin';
+import { defineConfig, lazyPlugins } from 'vite-plus';
+
+export default defineConfig({
+    plugins: lazyPlugins(() => [
+        laravel({
+            input: ['resources/css/app.css', 'resources/js/app/index.tsx'],
+            refresh: true,
+        }),
+        inertia({ ssr: false }),
+        react({ compiler: true }),
+        tailwindcss(),
+    ]),
+    server: {
+        watch: {
+            ignored: ['**/vendor/**'],
+        },
+    },
+    lint: {
+        ignorePatterns: ['vendor/**', 'node_modules/**', 'public/**'],
+        options: {
+            denyWarnings: true,
+            typeAware: true,
+        },
+    },
+    fmt: {
+        printWidth: 80,
+        tabWidth: 4,
+        singleQuote: true,
+        semi: true,
+        singleAttributePerLine: false,
+        htmlWhitespaceSensitivity: 'css',
+        ignorePatterns: ['.github/**', 'composer.json'],
+        sortTailwindcss: {
+            stylesheet: 'resources/css/app.css',
+        },
+    },
+});
